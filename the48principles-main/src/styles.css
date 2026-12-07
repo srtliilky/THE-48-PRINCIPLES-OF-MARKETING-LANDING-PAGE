@@ -1,0 +1,248 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system: "The Gilded Ledger".
+ * Documented in design-system/the-48-principles/pages/home.md — keep both in sync.
+ * Black, white and gold are permanent. Gold is a signal, never a fill.
+ * All colors MUST use oklch.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand tokens */
+  --color-ink-2: var(--ink-2);
+  --color-faint: var(--faint);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-deep: var(--gold-deep);
+  --color-border-strong: var(--border-strong);
+  --color-gold-glow: var(--gold-bright);
+
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-sans: "Montserrat", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", "Cormorant", Georgia, serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.25rem;
+
+  /* Ink */
+  --background: oklch(0.12 0.004 80);
+  --ink-2: oklch(0.155 0.005 80);
+  --card: oklch(0.185 0.006 80);
+  /* Paper */
+  --foreground: oklch(0.96 0.008 85);
+  --muted-foreground: oklch(0.72 0.014 80);
+  --faint: oklch(0.55 0.012 80);
+  /* Gold */
+  --gold: oklch(0.8 0.12 82);
+  --gold-bright: oklch(0.9 0.09 90);
+  --gold-deep: oklch(0.62 0.11 75);
+
+  --border: oklch(0.96 0.008 85 / 12%);
+  --border-strong: oklch(0.96 0.008 85 / 24%);
+
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--gold);
+  --primary-foreground: oklch(0.12 0.01 80);
+  --secondary: var(--ink-2);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--ink-2);
+  --accent: var(--gold);
+  --accent-foreground: oklch(0.12 0.01 80);
+  --destructive: oklch(0.6 0.2 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --input: oklch(0.96 0.008 85 / 15%);
+  --ring: var(--gold);
+  --chart-1: oklch(0.8 0.12 82);--chart-2: oklch(0.6 0.1 80);--chart-3: oklch(0.4 0.05 80);--chart-4: oklch(0.9 0.05 85);--chart-5: oklch(0.7 0.1 70);
+  --sidebar: var(--card);--sidebar-foreground: var(--foreground);--sidebar-primary: var(--gold);--sidebar-primary-foreground: oklch(0.12 0.01 80);--sidebar-accent: var(--ink-2);--sidebar-accent-foreground: var(--foreground);--sidebar-border: var(--border);--sidebar-ring: var(--gold);
+
+  --gradient-gold: linear-gradient(110deg, var(--gold-deep), var(--gold-bright) 45%, var(--gold) 70%, var(--gold-deep));
+  --gradient-rule: linear-gradient(90deg, transparent, var(--gold-deep) 15%, var(--gold-bright) 50%, var(--gold-deep) 85%, transparent);
+  --shadow-book: 0 50px 90px -30px oklch(0 0 0 / 85%), 0 30px 60px -40px oklch(0 0 0 / 90%);
+
+  /* Fluid type scale */
+  --fs-mega: clamp(3.5rem, 13vw, 12rem);
+  --fs-h1: clamp(2.75rem, 8.2vw, 7.5rem);
+  --fs-h2: clamp(2.25rem, 5.6vw, 5rem);
+  --fs-h3: clamp(1.5rem, 2.6vw, 2.5rem);
+  --fs-lead: clamp(1.125rem, 1.5vw, 1.375rem);
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-y: clamp(6rem, 14vw, 13rem);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { -webkit-text-size-adjust: 100%; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--gold); color: var(--primary-foreground); }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+  a, button { -webkit-tap-highlight-color: transparent; }
+  img { max-width: 100%; }
+}
+
+/* ---------- Layout ---------- */
+@utility container-x { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
+@utility section-y { padding-block: var(--section-y); }
+
+/* ---------- Type ---------- */
+@utility display {
+  font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  letter-spacing: -0.04em; line-height: 0.88; text-wrap: balance;
+}
+@utility voice { font-family: var(--font-serif); font-style: italic; font-weight: 500; letter-spacing: -0.01em; text-transform: none; }
+@utility label { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; line-height: 1.4; }
+@utility fs-mega { font-size: var(--fs-mega); }
+@utility fs-h1 { font-size: var(--fs-h1); }
+@utility fs-h2 { font-size: var(--fs-h2); }
+@utility fs-h3 { font-size: var(--fs-h3); }
+@utility fs-lead { font-size: var(--fs-lead); }
+@utility text-gold { background: var(--gradient-gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@utility text-outline { color: transparent; -webkit-text-stroke: 1px var(--border-strong); }
+@utility bg-gold { background: var(--gradient-gold); }
+@utility rule-gold { height: 1px; background: var(--gradient-rule); }
+@utility shadow-book { box-shadow: var(--shadow-book); }
+
+/* ---------- Buttons ---------- */
+@keyframes sheen { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+@utility btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
+  min-height: 3rem; padding: 0.95rem 1.75rem; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; line-height: 1;
+  cursor: pointer; white-space: nowrap;
+  transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), background-color 0.2s, color 0.2s, border-color 0.2s;
+  &:active { transform: scale(0.98); }
+}
+@utility btn-gold {
+  background: var(--gradient-gold); background-size: 200% 100%; color: var(--primary-foreground);
+  box-shadow: 0 0 0 1px oklch(0.9 0.09 90 / 30%) inset, 0 14px 40px -18px oklch(0.8 0.12 82 / 70%);
+  @media (hover: hover) { &:hover { animation: sheen 2.4s linear infinite; box-shadow: 0 0 0 1px oklch(0.95 0.06 90 / 50%) inset, 0 18px 50px -16px oklch(0.8 0.12 82 / 85%); } }
+}
+@utility btn-ghost {
+  border: 1px solid var(--border-strong); color: var(--foreground);
+  @media (hover: hover) { &:hover { border-color: var(--gold); color: var(--gold-bright); } }
+}
+@utility btn-lg { min-height: 3.75rem; padding: 1.25rem 2.25rem; font-size: 0.8125rem; }
+
+/* Underline-from-left link */
+@utility link-line {
+  position: relative; display: inline-block;
+  &::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.45s var(--ease-out-expo); }
+  &:hover::after, &[aria-current="true"]::after { transform: scaleX(1); transform-origin: left; }
+}
+
+/* ---------- Holiday lights (offer only) ---------- */
+@keyframes bulb { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1); } }
+@utility bulb {
+  width: 5px; height: 5px; border-radius: 999px; background: var(--gold-bright);
+  box-shadow: 0 0 6px 1px oklch(0.9 0.09 90 / 70%), 0 0 18px 2px oklch(0.8 0.12 82 / 35%);
+  animation: bulb 3.6s ease-in-out infinite;
+}
+
+/* ---------- Book 3D ---------- */
+@utility book-scene { perspective: 1600px; }
+@utility preserve-3d { transform-style: preserve-3d; }
+
+/* ---------- Grain (kills banding on dark gradients) ---------- */
+@utility grain {
+  &::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.06; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Hero holds its first frame until the GSAP intro takes over; failsafe reveals it after 2.5s. */
+@keyframes failsafe-show { to { visibility: visible; opacity: 1; } }
+.js .hero-pre [data-hero-item],
+.js .hero-pre [data-hero-line] { visibility: hidden; animation: failsafe-show 0s 2.5s forwards; }
+
+/* Four Parts: horizontal track only when it can be pinned (desktop + motion OK + JS). */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .js .parts-track { flex-direction: row; width: max-content; height: 100%; }
+  .js .parts-panel { width: min(88vw, 80rem); border-top: 0; padding-block: 9rem 3rem; }
+  .js .parts-pin { height: 100svh; overflow: hidden; border-top: 1px solid var(--border); }
+  .js .parts-rail-pinned { display: block; }
+  .js .parts-rail-static { display: none; }
+}
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@utility animate-spin-slow { animation: spin-slow 40s linear infinite; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+@utility animate-marquee { animation: marquee 40s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .bulb { opacity: 0.8; }
+}
